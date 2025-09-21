@@ -106,11 +106,12 @@ def wait_for_simulation(result_path: Path, timeout: float = 3600.0, poll_interva
             raise TimeoutError("Timed out waiting for simulation results")
 
         if result_path.exists():
-            mtime = result_path.stat().st_mtime    # modification time of simulation results file
-            time.sleep(min(poll_interval, 1.0))    # short sleep to check stability
-            if result_path.exists() and result_path.stat().st_mtime != mtime:
-                logging.info("Found stable simulation results at %s", result_path)
-                return
+            mod_time = result_path.stat().st_mtime
+            if (mod_time - start) > -10:   # if the file was updated in the last 10 seconds
+                time.sleep(min(poll_interval, 1.0))    # short sleep to check file stability
+                if result_path.stat().st_mtime == mod_time:
+                    logging.info("Found stable simulation results at %s", result_path)
+                    return
 
         time.sleep(poll_interval)
 
