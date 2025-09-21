@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore generated data and plots
+generated_data/
+plots/
+DEM_models/
+logs/
+__pycache__/
+*.db
+*.txt
+*.json
+*.png
+*.log
