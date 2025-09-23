@@ -9,6 +9,7 @@ __pycache__/
 generated_data/
 plots/
 DEM_models/
+optuna_results/
 logs/
 __pycache__/
 *.db
