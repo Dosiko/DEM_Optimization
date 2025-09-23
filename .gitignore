@@ -17,3 +17,4 @@ __pycache__/
 *.json
 *.png
 *.log
+!requirements.txt
